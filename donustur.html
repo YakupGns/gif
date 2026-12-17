@@ -52,12 +52,32 @@ body.mp4 .gifonly{display:none}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
-.modes{display:inline-flex;gap:.25rem;padding:.25rem;margin-bottom:1.25rem;border:1px solid #f3f1ec1f;border-radius:999px;background:#172941}.modes a{display:grid;place-items:center;min-height:2.5rem;padding:0 1.25rem;border-radius:999px;color:#a7afbe;font-weight:600;text-decoration:none}.modes a[aria-current]{background:#d4c09a;color:#0b101d}
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; max-width: 72rem; margin: 0 auto clamp(1.5rem, 4vw, 3rem); }
+.modes { display: inline-flex; gap: .25rem; padding: .25rem; border: 1px solid #f3f1ec1f; border-radius: 999px; background: #172941; }
+.modes a { display: grid; place-items: center; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; color: #a7afbe; font-weight: 600; text-decoration: none; }
+.modes a[aria-current] { background: #d4c09a; color: #0b101d; }
+.by { color: #a7afbe; font-weight: 700; font-stretch: 112%; font-size: .8rem; text-decoration: none; }
+.by:hover { color: #f3f1ec; }
+body{font-family:Archivo,system-ui,sans-serif;padding-top:clamp(0px,2vw,16px)}
+main{max-width:72rem}
+.top{margin-bottom:2rem}
+h1{font:750 clamp(2rem,5vw,3rem)/1.05 Archivo,sans-serif;font-stretch:118%}
+h2,.seg button,.btn,select,input[type=text]{font-family:Archivo,sans-serif}
+section{background:#121c31;border:0}
+.seg button,.btn,.btn.main{border-radius:999px;font-weight:700}
+.btn.main{min-height:56px}
 </style>
+  <style>
+    @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+    @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+  </style>
 </head>
 <body>
 <main>
-  <nav class="modes"><a href="./">Kalite Artırma</a><a href="donustur.html" aria-current="page">GIF / MP4</a></nav>
+  <header class="top">
+    <nav class="modes"><a href="./">Kalite Artırma</a><a href="donustur.html" aria-current="page">GIF / MP4</a></nav>
+    <a class="by" href="https://solasterstudio.com">SOLASTER STUDIO</a>
+  </header>
 <h1>Videodan GIF</h1>
   <p class="sub">Video bu cihazda çevrilir, hiçbir yere yüklenmez.</p>
   <div class="grid">
