@@ -1,524 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Videodan GIF</title>
-<meta name="claude:search" content="Bir videoyu tarayıcının içinde GIF'e ya da MP4'e çeviren araç. Video seçilir; aralık, kırpma, yazı, hız, ters ya da ileri-geri oynatma, kalite ve en fazla dosya boyutu ayarlanır, sonuç önizlenip indirilir. Koyu mor zeminli tek ekranlık dönüştürücü; video to GIF converter benzeri.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#1a0f1f;--card:#251729;--line:#3a2840;--ink:#fff;--mute:#b9a8c6;--rose:#ff8fa3;--dusk:#8f7aa8}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-h1{font:300 clamp(32px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:8px 0 4px}
-h2{font:600 15px Inter,sans-serif;color:var(--rose);margin:22px 0 0}
-.sub{color:var(--mute);margin:0 0 20px}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:880px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.sticky{position:sticky;top:16px}}
-.grid>div{display:grid;gap:16px;align-content:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.drop{display:grid;place-items:center;text-align:center;min-height:220px;border:2px dashed var(--dusk);border-radius:12px;cursor:pointer;padding:16px;color:var(--mute)}
-.drop strong{color:var(--ink);font-size:18px;display:block;margin-bottom:4px}
-.drop.on{border-color:var(--rose);background:#ff8fa311}
-video,#out{width:100%;border-radius:12px;background:#000;display:block;max-height:60vh;object-fit:contain}
-#out{background:repeating-conic-gradient(#2c1e31 0 25%,#221626 0 50%) 0 0/20px 20px}
-label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
-label b{color:var(--ink);font-weight:600;float:right}
-input[type=range]{width:100%;accent-color:var(--rose);height:32px}
-input[type=text]{width:100%;font:16px Inter,sans-serif;min-height:44px;border-radius:10px;background:#1f1323;color:var(--ink);border:1px solid var(--line);padding:0 12px}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
-.seg button,.btn{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1f1323;color:var(--ink);cursor:pointer;padding:0 12px}
-.seg button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
-.seg button:disabled{opacity:.4;cursor:default}
-.btn.main{width:100%;background:var(--rose);color:#1a0f1f;border:0;font-size:17px;margin-top:18px}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.row .btn{flex:1 1 40%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-select{width:100%;font:16px Inter,sans-serif;min-height:44px;border-radius:10px;background:#1f1323;color:var(--ink);border:1px solid var(--line);padding:0 10px}
-.chk{display:flex;align-items:center;gap:8px;color:var(--ink);margin-top:14px;font-size:15px}
-.chk input{width:20px;height:20px;accent-color:var(--rose)}
-.info{color:var(--mute);font-size:14px;margin:10px 0 0}
-.bar{height:8px;border-radius:8px;background:#1f1323;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .15s}
-.stats{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0 0;font-size:14px;color:var(--mute)}
-.stats span b{color:var(--ink);font-size:20px;font-weight:600;display:block}
-.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
-.hint.big{font-size:17px;color:var(--ink);background:#ff8fa322;border-radius:10px;padding:12px}
-.err{color:var(--rose)}
-body.mp4 .gifonly{display:none}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotoğraf Büyütme</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Fotoğrafın çözünürlüğünü 2 ya da 4 kat artırın. İşlem cihazınızda yapılır, dosya hiçbir yere yüklenmez.">
+  <script type="module" crossorigin src="./assets/index-BvAZlbDM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D1rlqQ2A.css">
 </head>
 <body>
-<main>
-  <h1>Videodan GIF</h1>
-  <p class="sub">Video bu cihazda çevrilir, hiçbir yere yüklenmez.</p>
-  <div class="grid">
-    <div>
-      <section class="sticky">
-        <input type="file" id="file" accept="video/*" hidden>
-        <div class="drop" id="drop" role="button" tabindex="0">
-          <div><strong>Video seç</strong>ya da buraya sürükle</div>
+  <header>
+    <nav class="modes"><a href="./" aria-current="page">Büyütme</a><a href="donustur.html">GIF / MP4</a></nav>
+    <br>
+    <h1>Fotoğraf Büyütme</h1>
+    <p>Yapay zekâ ile çözünürlüğü artırın, farkı yan yana görün. Fotoğraf cihazınızdan çıkmaz.</p>
+  </header>
+  <main>
+    <label class="drop" id="drop">
+      <input id="pick" type="file" accept="image/*" multiple>
+      <b>Fotoğraf seçin</b>
+      <span>ya da sürükleyip bırakın, yapıştırın</span>
+    </label>
+
+    <section class="work" id="work" hidden>
+      <div class="stage">
+        <div class="view" id="view">
+          <canvas id="after"></canvas>
+          <canvas id="before"></canvas>
+          <i class="bar" aria-hidden="true"></i>
         </div>
-        <video id="vid" playsinline muted controls hidden></video>
-        <p class="info" id="meta"></p>
-        <div id="trim" hidden>
-          <div class="row">
-            <button class="btn" id="back" type="button">−1 kare</button>
-            <button class="btn" id="fwd" type="button">+1 kare</button>
-            <button class="btn" id="setS" type="button">Başlangıç burası</button>
-            <button class="btn" id="setE" type="button">Bitiş burası</button>
-          </div>
-          <div class="two">
-            <div><label for="start">Başlangıç <b id="startV"></b></label><input type="range" id="start" min="0" step="0.01" value="0"></div>
-            <div><label for="end">Bitiş <b id="endV"></b></label><input type="range" id="end" min="0" step="0.01" value="0"></div>
-          </div>
-          <div class="row"><button class="btn" id="other" type="button">Başka video seç</button></div>
-        </div>
-      </section>
-      <section id="result" hidden>
-        <img id="out" alt="Oluşan GIF">
-        <video id="outV" controls loop autoplay muted playsinline hidden></video>
-        <div class="stats" id="stats"></div>
-        <p class="info" id="note"></p>
-        <div class="row"><button class="btn main" id="save" type="button" style="margin-top:0">İndir</button></div>
-        <p class="hint" id="hint"></p>
-      </section>
-    </div>
-    <section>
-      <label>Çıktı</label>
-      <div class="seg" id="fmt"><button type="button" data-f="gif" aria-pressed="true">GIF</button><button type="button" data-f="mp4" aria-pressed="false">MP4</button></div>
-      <p class="info" id="fmtInfo"></p>
-      <label>Kalite</label>
-      <div class="seg" id="presets"></div>
-      <label for="width">Genişlik <b id="widthV"></b></label>
-      <input type="range" id="width" min="160" max="1080" step="20">
-      <label for="fps">Kare hızı <b id="fpsV"></b></label>
-      <input type="range" id="fps" min="5" max="30" step="1">
-      <div class="gifonly">
-        <label for="colors">Renk sayısı <b id="colorsV"></b></label>
-        <input type="range" id="colors" min="16" max="256" step="16">
-        <div class="two">
-          <div><label for="dmode">Titreşim</label>
-            <select id="dmode"><option value="fs">Yumuşak</option><option value="bayer">Düzenli (küçük dosya)</option><option value="off">Kapalı</option></select></div>
-          <div><label for="dither">Gücü <b id="ditherV"></b></label><input type="range" id="dither" min="0" max="100" step="5"></div>
-        </div>
-        <label for="squeeze">Sıkıştırma <b id="squeezeV"></b></label>
-        <input type="range" id="squeeze" min="0" max="100" step="5">
-        <label class="chk"><input type="checkbox" id="local"> Her kareye ayrı palet (daha canlı renkler)</label>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırması">
+        <div class="tags"><span>Önce</span><span id="size"></span><span>Sonra</span></div>
       </div>
 
-      <h2>Kırpma ve yazı</h2>
-      <div class="two">
-        <div><label for="aspect">Oran</label>
-          <select id="aspect"><option value="0">Orijinal</option><option value="1">1:1 kare</option><option value="0.8">4:5 dikey</option><option value="0.5625">9:16 dikey</option><option value="1.7778">16:9 yatay</option></select></div>
-        <div><label for="pos">Konum <b id="posV"></b></label><input type="range" id="pos" min="0" max="100" step="1" value="50" disabled></div>
-      </div>
-      <label for="topT">Üst yazı</label><input type="text" id="topT" maxlength="80" autocomplete="off">
-      <label for="botT">Alt yazı</label><input type="text" id="botT" maxlength="80" autocomplete="off">
+      <aside>
+        <fieldset>
+          <legend>Büyütme</legend>
+          <label><input type="radio" name="scale" value="2" checked><span>2×</span></label>
+          <label><input type="radio" name="scale" value="4"><span>4×</span></label>
+        </fieldset>
+        <label class="row">Dosya türü
+          <select id="type">
+            <option value="image/png">PNG (kayıpsız)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </label>
+        <label class="row" id="qualityRow" hidden>Kalite <output id="qualityText">%92</output>
+          <input id="quality" type="range" min="60" max="100" value="92">
+        </label>
+        <label class="row check"><input type="checkbox" id="zoom"> Yakınlaştır (gerçek piksel)</label>
+        <button id="run" type="button">Büyüt</button>
+        <button id="cancel" type="button" class="ghost" hidden>Durdur</button>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <p id="status" role="status"></p>
+        <a id="download" class="button" hidden>İndir</a>
+      </aside>
 
-      <h2>Oynatma ve boyut</h2>
-      <div class="two">
-        <div><label for="speed">Hız</label>
-          <select id="speed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option></select></div>
-        <div><label for="dir">Yön</label>
-          <select id="dir"><option value="fwd">Normal</option><option value="rev">Ters</option><option value="boom">İleri-geri</option></select></div>
-        <div class="gifonly"><label for="loop">Döngü</label>
-          <select id="loop"><option value="0" selected>Sonsuz</option><option value="-1">Bir kez</option></select></div>
-        <div><label for="limit">En fazla boyut</label>
-          <select id="limit"><option value="5">5 MB</option><option value="10">10 MB</option><option value="20">20 MB</option><option value="50">50 MB</option><option value="100" selected>100 MB</option><option value="0">Sınırsız</option></select></div>
-      </div>
-      <p class="info" id="plan"></p>
-      <button class="btn main" id="go" type="button" disabled>GIF yap</button>
-      <div id="prog" hidden><div class="bar"><i id="barI"></i></div><p class="info" id="progT"></p>
-        <div class="row"><button class="btn" id="cancel" type="button">Durdur</button></div></div>
+      <ul class="queue" id="queue" aria-label="Seçilen fotoğraflar"></ul>
     </section>
-  </div>
-</main>
-<script>/* gifenc 1.0.3 (MIT, Matt DesLauriers) */
-window.GIFENC=(()=>{var X={signature:"GIF",version:"89a",trailer:59,extensionIntroducer:33,applicationExtensionLabel:255,graphicControlExtensionLabel:249,imageSeparator:44,signatureSize:3,versionSize:3,globalColorTableFlagMask:128,colorResolutionMask:112,sortFlagMask:8,globalColorTableSizeMask:7,applicationIdentifierSize:8,applicationAuthCodeSize:3,disposalMethodMask:28,userInputFlagMask:2,transparentColorFlagMask:1,localColorTableFlagMask:128,interlaceFlagMask:64,idSortFlagMask:32,localColorTableSizeMask:7};function F(t=256){let e=0,s=new Uint8Array(t);return{get buffer(){return s.buffer},reset(){e=0},bytesView(){return s.subarray(0,e)},bytes(){return s.slice(0,e)},writeByte(r){n(e+1),s[e]=r,e++},writeBytes(r,o=0,i=r.length){n(e+i);for(let c=0;c<i;c++)s[e++]=r[c+o]},writeBytesView(r,o=0,i=r.byteLength){n(e+i),s.set(r.subarray(o,o+i),e),e+=i}};function n(r){var o=s.length;if(o>=r)return;var i=1024*1024;r=Math.max(r,o*(o<i?2:1.125)>>>0),o!=0&&(r=Math.max(r,256));let c=s;s=new Uint8Array(r),e>0&&s.set(c.subarray(0,e),0)}}var O=12,J=5003,lt=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function at(t,e,s,n,r=F(512),o=new Uint8Array(256),i=new Int32Array(J),c=new Int32Array(J)){let x=i.length,a=Math.max(2,n);o.fill(0),c.fill(0),i.fill(-1);let l=0,f=0,g=a+1,h=g,b=!1,w=h,_=(1<<w)-1,u=1<<g-1,k=u+1,B=u+2,p=0,A=s[0],z=0;for(let y=x;y<65536;y*=2)++z;z=8-z,r.writeByte(a),I(u);let d=s.length;for(let y=1;y<d;y++){t:{let m=s[y],v=(m<<O)+A,M=m<<z^A;if(i[M]===v){A=c[M];break t}let V=M===0?1:x-M;for(;i[M]>=0;)if(M-=V,M<0&&(M+=x),i[M]===v){A=c[M];break t}I(A),A=m,B<1<<O?(c[M]=B++,i[M]=v):(i.fill(-1),B=u+2,b=!0,I(u))}}return I(A),I(k),r.writeByte(0),r.bytesView();function I(y){for(l&=lt[f],f>0?l|=y<<f:l=y,f+=w;f>=8;)o[p++]=l&255,p>=254&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0),l>>=8,f-=8;if((B>_||b)&&(b?(w=h,_=(1<<w)-1,b=!1):(++w,_=w===O?1<<w:(1<<w)-1)),y==k){for(;f>0;)o[p++]=l&255,p>=254&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0),l>>=8,f-=8;p>0&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0)}}}var $=at;function D(t,e,s){return t<<8&63488|e<<2&992|s>>3}function G(t,e,s,n){return t>>4|e&240|(s&240)<<4|(n&240)<<8}function j(t,e,s){return t>>4<<8|e&240|s>>4}function R(t,e,s){return t<e?e:t>s?s:t}function T(t){return t*t}function tt(t,e,s){var n=0,r=1e100;let o=t[e],i=o.cnt,c=o.ac,x=o.rc,a=o.gc,l=o.bc;for(var f=o.fw;f!=0;f=t[f].fw){let h=t[f],b=h.cnt,w=i*b/(i+b);if(!(w>=r)){var g=0;s&&(g+=w*T(h.ac-c),g>=r)||(g+=w*T(h.rc-x),!(g>=r)&&(g+=w*T(h.gc-a),!(g>=r)&&(g+=w*T(h.bc-l),!(g>=r)&&(r=g,n=f))))}}o.err=r,o.nn=n}function Q(){return{ac:0,rc:0,gc:0,bc:0,cnt:0,nn:0,fw:0,bk:0,tm:0,mtm:0,err:0}}function ut(t,e){let s=e==="rgb444"?4096:65536,n=new Array(s),r=t.length;if(e==="rgba4444")for(let o=0;o<r;++o){let i=t[o],c=i>>24&255,x=i>>16&255,a=i>>8&255,l=i&255,f=G(l,a,x,c),g=f in n?n[f]:n[f]=Q();g.rc+=l,g.gc+=a,g.bc+=x,g.ac+=c,g.cnt++}else if(e==="rgb444")for(let o=0;o<r;++o){let i=t[o],c=i>>16&255,x=i>>8&255,a=i&255,l=j(a,x,c),f=l in n?n[l]:n[l]=Q();f.rc+=a,f.gc+=x,f.bc+=c,f.cnt++}else for(let o=0;o<r;++o){let i=t[o],c=i>>16&255,x=i>>8&255,a=i&255,l=D(a,x,c),f=l in n?n[l]:n[l]=Q();f.rc+=a,f.gc+=x,f.bc+=c,f.cnt++}return n}function H(t,e,s={}){let{format:n="rgb565",clearAlpha:r=!0,clearAlphaColor:o=0,clearAlphaThreshold:i=0,oneBitAlpha:c=!1}=s;if(!t||!t.buffer)throw new Error("quantize() expected RGBA Uint8Array data");if(!(t instanceof Uint8Array)&&!(t instanceof Uint8ClampedArray))throw new Error("quantize() expected RGBA Uint8Array data");let x=new Uint32Array(t.buffer),a=s.useSqrt!==!1,l=n==="rgba4444",f=ut(x,n),g=f.length,h=g-1,b=new Uint32Array(g+1);for(var w=0,u=0;u<g;++u){let C=f[u];if(C!=null){var _=1/C.cnt;l&&(C.ac*=_),C.rc*=_,C.gc*=_,C.bc*=_,f[w++]=C}}T(e)/w<.022&&(a=!1);for(var u=0;u<w-1;++u)f[u].fw=u+1,f[u+1].bk=u,a&&(f[u].cnt=Math.sqrt(f[u].cnt));a&&(f[u].cnt=Math.sqrt(f[u].cnt));var k,B,p;for(u=0;u<w;++u){tt(f,u,!1);var A=f[u].err;for(B=++b[0];B>1&&(p=B>>1,!(f[k=b[p]].err<=A));B=p)b[B]=k;b[B]=u}var z=w-e;for(u=0;u<z;){for(var d;;){var I=b[1];if(d=f[I],d.tm>=d.mtm&&f[d.nn].mtm<=d.tm)break;d.mtm==h?I=b[1]=b[b[0]--]:(tt(f,I,!1),d.tm=u);var A=f[I].err;for(B=1;(p=B+B)<=b[0]&&(p<b[0]&&f[b[p]].err>f[b[p+1]].err&&p++,!(A<=f[k=b[p]].err));B=p)b[B]=k;b[B]=I}var y=f[d.nn],m=d.cnt,v=y.cnt,_=1/(m+v);l&&(d.ac=_*(m*d.ac+v*y.ac)),d.rc=_*(m*d.rc+v*y.rc),d.gc=_*(m*d.gc+v*y.gc),d.bc=_*(m*d.bc+v*y.bc),d.cnt+=y.cnt,d.mtm=++u,f[y.bk].fw=y.fw,f[y.fw].bk=y.bk,y.mtm=h}let M=[];var V=0;for(u=0;;++V){let L=R(Math.round(f[u].rc),0,255),C=R(Math.round(f[u].gc),0,255),Y=R(Math.round(f[u].bc),0,255),E=255;if(l){if(E=R(Math.round(f[u].ac),0,255),c){let st=typeof c=="number"?c:127;E=E<=st?0:255}r&&E<=i&&(L=C=Y=o,E=0)}let K=l?[L,C,Y,E]:[L,C,Y];if(xt(M,K)||M.push(K),(u=f[u].fw)==0)break}return M}function xt(t,e){for(let s=0;s<t.length;s++){let n=t[s],r=n[0]===e[0]&&n[1]===e[1]&&n[2]===e[2],o=n.length>=4&&e.length>=4?n[3]===e[3]:!0;if(r&&o)return!0}return!1}function U(t,e){var s=0,n;for(n=0;n<t.length;n++){let r=t[n]-e[n];s+=r*r}return s}function P(t,e){return e>1?Math.round(t/e)*e:t}function et(t,{roundRGB:e=5,roundAlpha:s=10,oneBitAlpha:n=null}={}){let r=new Uint32Array(t.buffer);for(let o=0;o<r.length;o++){let i=r[o],c=i>>24&255,x=i>>16&255,a=i>>8&255,l=i&255;if(c=P(c,s),n){let f=typeof n=="number"?n:127;c=c<=f?0:255}l=P(l,e),a=P(a,e),x=P(x,e),r[o]=c<<24|x<<16|a<<8|l<<0}}function nt(t,e,s="rgb565"){if(!t||!t.buffer)throw new Error("quantize() expected RGBA Uint8Array data");if(!(t instanceof Uint8Array)&&!(t instanceof Uint8ClampedArray))throw new Error("quantize() expected RGBA Uint8Array data");if(e.length>256)throw new Error("applyPalette() only works with 256 colors or less");let n=new Uint32Array(t.buffer),r=n.length,o=s==="rgb444"?4096:65536,i=new Uint8Array(r),c=new Array(o),x=s==="rgba4444";if(s==="rgba4444")for(let a=0;a<r;a++){let l=n[a],f=l>>24&255,g=l>>16&255,h=l>>8&255,b=l&255,w=G(b,h,g,f),_=w in c?c[w]:c[w]=gt(b,h,g,f,e);i[a]=_}else{let a=s==="rgb444"?j:D;for(let l=0;l<r;l++){let f=n[l],g=f>>16&255,h=f>>8&255,b=f&255,w=a(b,h,g),_=w in c?c[w]:c[w]=bt(b,h,g,e);i[l]=_}}return i}function gt(t,e,s,n,r){let o=0,i=1e100;for(let c=0;c<r.length;c++){let x=r[c],a=x[3],l=q(a-n);if(l>i)continue;let f=x[0];if(l+=q(f-t),l>i)continue;let g=x[1];if(l+=q(g-e),l>i)continue;let h=x[2];l+=q(h-s),!(l>i)&&(i=l,o=c)}return o}function bt(t,e,s,n){let r=0,o=1e100;for(let i=0;i<n.length;i++){let c=n[i],x=c[0],a=q(x-t);if(a>o)continue;let l=c[1];if(a+=q(l-e),a>o)continue;let f=c[2];a+=q(f-s),!(a>o)&&(o=a,r=i)}return r}function rt(t,e,s=5){if(!t.length||!e.length)return;let n=t.map(i=>i.slice(0,3)),r=s*s,o=t[0].length;for(let i=0;i<e.length;i++){let c=e[i];c.length<o?c=[c[0],c[1],c[2],255]:c.length>o?c=c.slice(0,3):c=c.slice();let x=N(n,c.slice(0,3),U),a=x[0],l=x[1];l>0&&l<=r&&(t[a]=c)}}function q(t){return t*t}function W(t,e,s=U){let n=Infinity,r=-1;for(let o=0;o<t.length;o++){let i=t[o],c=s(e,i);c<n&&(n=c,r=o)}return r}function N(t,e,s=U){let n=Infinity,r=-1;for(let o=0;o<t.length;o++){let i=t[o],c=s(e,i);c<n&&(n=c,r=o)}return[r,n]}function ot(t,e,s=U){return t[W(t,e,s)]}function ct(t={}){let{initialCapacity:e=4096,auto:s=!0}=t,n=F(e),r=5003,o=new Uint8Array(256),i=new Int32Array(r),c=new Int32Array(r),x=!1;return{reset(){n.reset(),x=!1},finish(){n.writeByte(X.trailer)},bytes(){return n.bytes()},bytesView(){return n.bytesView()},get buffer(){return n.buffer},get stream(){return n},writeHeader:a,writeFrame(l,f,g,h={}){let{transparent:b=!1,transparentIndex:w=0,delay:_=0,palette:u=null,repeat:k=0,colorDepth:B=8,dispose:p=-1}=h,A=!1;if(s?x||(A=!0,a(),x=!0):A=Boolean(h.first),f=Math.max(0,Math.floor(f)),g=Math.max(0,Math.floor(g)),A){if(!u)throw new Error("First frame must include a { palette } option");pt(n,f,g,u,B),it(n,u),k>=0&&dt(n,k)}let z=Math.round(_/10);wt(n,p,z,b,w);let d=Boolean(u)&&!A;ht(n,f,g,d?u:null),d&&it(n,u),yt(n,l,f,g,B,o,i,c)}};function a(){ft(n,"GIF89a")}}function wt(t,e,s,n,r){t.writeByte(33),t.writeByte(249),t.writeByte(4),r<0&&(r=0,n=!1);var o,i;n?(o=1,i=2):(o=0,i=0),e>=0&&(i=e&7),i<<=2;let c=0;t.writeByte(0|i|c|o),S(t,s),t.writeByte(r||0),t.writeByte(0)}function pt(t,e,s,n,r=8){let o=1,i=0,c=Z(n.length)-1,x=o<<7|r-1<<4|i<<3|c,a=0,l=0;S(t,e),S(t,s),t.writeBytes([x,a,l])}function dt(t,e){t.writeByte(33),t.writeByte(255),t.writeByte(11),ft(t,"NETSCAPE2.0"),t.writeByte(3),t.writeByte(1),S(t,e),t.writeByte(0)}function it(t,e){let s=1<<Z(e.length);for(let n=0;n<s;n++){let r=[0,0,0];n<e.length&&(r=e[n]),t.writeByte(r[0]),t.writeByte(r[1]),t.writeByte(r[2])}}function ht(t,e,s,n){if(t.writeByte(44),S(t,0),S(t,0),S(t,e),S(t,s),n){let r=0,o=0,i=Z(n.length)-1;t.writeByte(128|r|o|0|i)}else t.writeByte(0)}function yt(t,e,s,n,r=8,o,i,c){$(s,n,e,r,t,o,i,c)}function S(t,e){t.writeByte(e&255),t.writeByte(e>>8&255)}function ft(t,e){for(var s=0;s<e.length;s++)t.writeByte(e.charCodeAt(s))}function Z(t){return Math.max(Math.ceil(Math.log2(t)),1)}var Bt=ct;return{GIFEncoder:ct,quantize:H}})();</script>
-<script type="module">
-{
-const $ = id => document.getElementById(id);
-const PRESETS = [
-  {name:'Düşük', width:320, fps:10, colors:64, dither:50, squeeze:60},
-  {name:'Orta', width:480, fps:15, colors:128, dither:60, squeeze:40},
-  {name:'Yüksek', width:640, fps:20, colors:256, dither:70, squeeze:25},
-  {name:'En iyi', width:800, fps:25, colors:256, dither:75, squeeze:15},
-  {name:'Sınıra göre en iyi', width:1080, fps:30, colors:256, dither:70, squeeze:10, local:true},
-];
-const SLIDERS = ['width','fps','colors','dither','squeeze'];
-const vid = $('vid'), drop = $('drop'), file = $('file');
-let outBlob = null, cancelled = false, busy = false, srcUrl = null, fmt = 'gif';
-const canMp4 = 'VideoEncoder' in window && 'VideoFrame' in window;
-const fmtS = s => s.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:2}) + ' sn';
-const fmtB = b => b > 1048576 ? (b/1048576).toLocaleString('tr-TR',{maximumFractionDigits:1})+' MB' : Math.round(b/1024)+' KB';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-$('presets').innerHTML = PRESETS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.name}</button>`).join('');
-function applyPreset(i){
-  const p = PRESETS[i];
-  for (const k of SLIDERS) $(k).value = p[k];
-  $('local').checked = !!p.local;
-  for (const b of $('presets').children) b.setAttribute('aria-pressed', String(b.dataset.i == i));
-  refresh();
-}
-const unpress = () => { for (const b of $('presets').children) b.setAttribute('aria-pressed','false'); };
-$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyPreset(+b.dataset.i); });
-for (const k of SLIDERS) $(k).addEventListener('input', () => { unpress(); refresh(); });
-for (const k of ['speed','local','loop','limit','dir','dmode','aspect']) $(k).addEventListener('change', refresh);
-$('pos').addEventListener('input', refresh);
-
-$('fmt').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.disabled) return;
-  fmt = b.dataset.f;
-  for (const x of $('fmt').children) x.setAttribute('aria-pressed', String(x === b));
-  document.body.classList.toggle('mp4', fmt === 'mp4');
-  refresh();
-});
-if (!canMp4) { $('fmt').children[1].disabled = true; $('fmtInfo').textContent = 'Bu tarayıcı MP4 oluşturamıyor, sadece GIF.'; }
-
-// Source rectangle after cropping to the chosen aspect ratio.
-function srcRect(){
-  const W = vid.videoWidth, H = vid.videoHeight, a = +$('aspect').value, p = +$('pos').value / 100;
-  if (!a || !W) return {sx:0, sy:0, sw:W, sh:H};
-  if (W / H > a) { const sw = Math.round(H * a); return {sx: Math.round((W - sw) * p), sy:0, sw, sh:H}; }
-  const sh = Math.round(W / a); return {sx:0, sy: Math.round((H - sh) * p), sw:W, sh};
-}
-function dims(width = +$('width').value){
-  const {sw, sh} = srcRect();
-  let w = Math.min(width, sw || width); w -= w % 2;
-  return {w, h: sw ? Math.max(2, Math.round(w * sh / sw / 2) * 2) : 0};
-}
-function frameTimes(fps = +$('fps').value){
-  const s = +$('start').value, e = +$('end').value, step = +$('speed').value / fps, out = [];
-  for (let t = s; t < e - 1e-3; t += step) out.push(t);
-  const dir = $('dir').value;
-  if (dir === 'rev') out.reverse();
-  if (dir === 'boom') out.push(...out.slice(1, -1).reverse());
-  return out;
-}
-function refresh(){
-  $('widthV').textContent = $('width').value + ' px';
-  $('fpsV').textContent = $('fps').value + ' fps';
-  $('colorsV').textContent = $('colors').value;
-  $('ditherV').textContent = '%' + $('dither').value;
-  $('dither').disabled = $('dmode').value === 'off';
-  $('squeezeV').textContent = $('squeeze').value === '0' ? 'kayıpsız' : '%' + $('squeeze').value;
-  $('pos').disabled = $('aspect').value === '0';
-  $('posV').textContent = $('pos').disabled ? '' : '%' + $('pos').value;
-  $('go').textContent = fmt === 'gif' ? 'GIF yap' : 'MP4 yap';
-  if (!vid.videoWidth) { $('plan').textContent = ''; $('go').disabled = true; return; }
-  $('startV').textContent = fmtS(+$('start').value);
-  $('endV').textContent = fmtS(+$('end').value);
-  const {w,h} = dims(), n = frameTimes().length;
-  $('plan').textContent = `${w}×${h}, ${n} kare, süre ${fmtS(n / +$('fps').value)}` + (fmt === 'gif' && n > 400 ? ' · Çok kare var, çevirmek uzun sürebilir.' : '');
-  $('go').disabled = busy || n < 1;
-}
-
-drop.addEventListener('click', () => file.click());
-drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
-$('other').addEventListener('click', () => file.click());
-drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('on'); });
-drop.addEventListener('dragleave', () => drop.classList.remove('on'));
-drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
-file.addEventListener('change', () => { if (file.files[0]) load(file.files[0]); file.value = ''; });
-
-function load(f){
-  if (busy) return;
-  if (srcUrl) URL.revokeObjectURL(srcUrl);
-  srcUrl = URL.createObjectURL(f);
-  $('meta').textContent = 'Video açılıyor…'; $('meta').classList.remove('err');
-  vid.src = srcUrl; vid.hidden = false; drop.hidden = true; $('result').hidden = true;
-  vid.load();
-}
-vid.addEventListener('loadedmetadata', () => {
-  const d = vid.duration;
-  for (const k of ['start','end']) $(k).max = d.toFixed(2);
-  $('start').value = 0; $('end').value = Math.min(d, 10).toFixed(2);
-  $('trim').hidden = false;
-  $('meta').textContent = `${vid.videoWidth}×${vid.videoHeight}, ${fmtS(d)}` + (d > 10 ? ' · İlk 10 saniye seçildi, aralığı aşağıdan değiştir.' : '');
-  refresh();
-});
-vid.addEventListener('error', () => {
-  if (!vid.src) return;
-  $('meta').textContent = 'Bu tarayıcı videoyu açamadı. iPhone videosuysa Safari\'de dene.';
-  $('meta').classList.add('err'); drop.hidden = false; vid.hidden = true; $('trim').hidden = true; refresh();
-});
-function setRange(k, v){
-  v = Math.max(0, Math.min(vid.duration, v));
-  if (k === 'start') v = Math.min(v, +$('end').value - 0.05); else v = Math.max(v, +$('start').value + 0.05);
-  $(k).value = v.toFixed(2); refresh();
-}
-$('start').addEventListener('input', () => { setRange('start', +$('start').value); vid.currentTime = +$('start').value; });
-$('end').addEventListener('input', () => { setRange('end', +$('end').value); vid.currentTime = +$('end').value; });
-$('back').addEventListener('click', () => { vid.pause(); vid.currentTime = Math.max(0, vid.currentTime - 1/30); });
-$('fwd').addEventListener('click', () => { vid.pause(); vid.currentTime = Math.min(vid.duration, vid.currentTime + 1/30); });
-$('setS').addEventListener('click', () => setRange('start', vid.currentTime));
-$('setE').addEventListener('click', () => setRange('end', vid.currentTime));
-
-function seek(t){
-  return new Promise(res => {
-    const done = () => {
-      vid.removeEventListener('seeked', done);
-      if (vid.requestVideoFrameCallback) Promise.race([new Promise(r => vid.requestVideoFrameCallback(() => r())), sleep(150)]).then(res);
-      else res();
-    };
-    vid.addEventListener('seeked', done);
-    vid.currentTime = Math.min(t, vid.duration - 0.001);
-  });
-}
-
-// Draws one source frame (cropped) plus captions onto ctx.
-function caption(ctx, text, w, h, top){
-  if (!text) return;
-  let size = Math.max(14, Math.round(h * 0.11));
-  ctx.font = `900 ${size}px Impact, "Arial Black", "Helvetica Neue", sans-serif`;
-  const max = w * 0.94, m = ctx.measureText(text).width;
-  if (m > max) { size = Math.max(10, Math.floor(size * max / m)); ctx.font = `900 ${size}px Impact, "Arial Black", "Helvetica Neue", sans-serif`; }
-  ctx.textAlign = 'center'; ctx.textBaseline = top ? 'top' : 'bottom'; ctx.lineJoin = 'round';
-  ctx.lineWidth = Math.max(2, size / 7); ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff';
-  const y = top ? size * 0.2 : h - size * 0.2;
-  ctx.strokeText(text, w / 2, y); ctx.fillText(text, w / 2, y);
-}
-function makeCanvas(w, h){
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const ctx = cv.getContext('2d', {willReadFrequently: true});
-  const r = srcRect(), top = $('topT').value.trim(), bot = $('botT').value.trim();
-  const draw = async t => { await seek(t); ctx.drawImage(vid, r.sx, r.sy, r.sw, r.sh, 0, 0, w, h); caption(ctx, top, w, h, true); caption(ctx, bot, w, h, false); };
-  return {cv, ctx, draw};
-}
-
-const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-// Maps a frame onto the palette (Floyd–Steinberg, Bayer or none). comp holds the RGB on screen, src the source RGB it
-// came from; a pixel whose source is within tol2 of src becomes transparent (ti) so the previous frame shows through.
-function indexFrame(rgba, w, h, pal, mode, strength, comp, src, first, tol2, ti){
-  const cache = new Int16Array(65536).fill(-1), out = new Uint8Array(w * h);
-  const pr = pal.map(c => c[0]), pg = pal.map(c => c[1]), pb = pal.map(c => c[2]), n = ti;
-  const near = (r,g,b) => { let bi = 0, bd = 1e9; for (let j = 0; j < n; j++) { const dr = r-pr[j], dg = g-pg[j], db = b-pb[j], d = dr*dr*2 + dg*dg*4 + db*db*3; if (d < bd) { bd = d; bi = j; } } return bi; };
-  let e0 = new Float32Array((w + 2) * 3), e1 = new Float32Array((w + 2) * 3);
-  const fs = mode === 'fs' ? strength : 0, by = mode === 'bayer' ? strength * 40 : 0;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x, p = i * 4, q = (x + 1) * 3;
-      const o = by ? (BAYER[((y & 7) << 3) | (x & 7)] / 64 - 0.5) * by : 0;
-      let r = rgba[p] + e0[q] * fs + o, g = rgba[p+1] + e0[q+1] * fs + o, b = rgba[p+2] + e0[q+2] * fs + o;
-      r = r < 0 ? 0 : r > 255 ? 255 : r; g = g < 0 ? 0 : g > 255 ? 255 : g; b = b < 0 ? 0 : b > 255 ? 255 : b;
-      const c = i * 3;
-      let cr, cg, cb;
-      const dr = rgba[p] - src[c], dg = rgba[p+1] - src[c+1], db = rgba[p+2] - src[c+2];
-      if (!first && dr*dr*2 + dg*dg*4 + db*db*3 <= tol2) {
-        out[i] = ti; cr = comp[c]; cg = comp[c+1]; cb = comp[c+2];
-      } else {
-        const key = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
-        let k = cache[key]; if (k < 0) k = cache[key] = near(r, g, b);
-        out[i] = k; cr = comp[c] = pr[k]; cg = comp[c+1] = pg[k]; cb = comp[c+2] = pb[k];
-        src[c] = rgba[p]; src[c+1] = rgba[p+1]; src[c+2] = rgba[p+2];
-      }
-      if (fs > 0) {
-        const er = r - cr, eg = g - cg, eb = b - cb;
-        e0[q+3] += er * 7/16; e0[q+4] += eg * 7/16; e0[q+5] += eb * 7/16;
-        e1[q-3] += er * 3/16; e1[q-2] += eg * 3/16; e1[q-1] += eb * 3/16;
-        e1[q] += er * 5/16; e1[q+1] += eg * 5/16; e1[q+2] += eb * 5/16;
-        e1[q+3] += er / 16; e1[q+4] += eg / 16; e1[q+5] += eb / 16;
-      }
-    }
-    const t = e0; e0 = e1; e1 = t; e1.fill(0);
-  }
-  return out;
-}
-
-function progress(f, text){ $('barI').style.width = (f * 100).toFixed(1) + '%'; $('progT').textContent = text; }
-
-// One GIF attempt. Throws {over, projected} as soon as the GIF is clearly going past `limit` bytes.
-async function encodeGif(o, limit, tag){
-  const {GIFEncoder, quantize} = window.GIFENC;
-  const {w, h, fps, colors} = o, tol = o.sq / 100 * 24, tol2 = tol * tol * 9, times = frameTimes(fps);
-  const {ctx, draw} = makeCanvas(w, h);
-  const grab = async t => { await draw(t); return ctx.getImageData(0, 0, w, h).data; };
-  const withTi = p => { const q = p.slice(0, colors - 1); q.push([0, 0, 0]); return q; };
-  let globalPal = null;
-  if (!o.local) {
-    const k = Math.min(times.length, 16), buf = new Uint8ClampedArray(w * h * 4 * k);
-    for (let i = 0; i < k; i++) {
-      if (cancelled) throw new Error('cancel');
-      buf.set(await grab(times[Math.floor(i * (times.length - 1) / Math.max(1, k - 1))]), i * w * h * 4);
-      progress(0.1 * (i + 1) / k, tag + 'Renkler çıkarılıyor…');
-    }
-    globalPal = withTi(quantize(buf, colors - 1));
-  }
-  const enc = GIFEncoder(), delay = Math.round(1000 / fps), comp = new Uint8Array(w * h * 3), src = new Uint8Array(w * h * 3), N = times.length;
-  let firstSize = 0;
-  for (let i = 0; i < N; i++) {
-    if (cancelled) throw new Error('cancel');
-    const px = await grab(times[i]);
-    const pal = o.local ? withTi(quantize(px, colors - 1)) : globalPal, ti = pal.length - 1;
-    enc.writeFrame(indexFrame(px, w, h, pal, o.dmode, o.strength, comp, src, i === 0, tol2, ti), w, h,
-      {palette: (o.local || i === 0) ? pal : undefined, delay, repeat: o.repeat, transparent: i > 0, transparentIndex: ti, dispose: 1});
-    const size = enc.bytesView().length;
-    if (i === 0) firstSize = size;
-    if (limit && i > 0) {
-      const projected = firstSize + (size - firstSize) / i * (N - 1);
-      // Early guesses from the first frames ran far too high in tests, so stop only at a real overflow.
-      if (size > limit) throw {over: true, projected};
-    }
-    progress(0.1 + 0.9 * (i + 1) / N, `${tag}Kare ${i + 1} / ${N}`);
-    if (i % 4 === 3) await sleep(0);
-  }
-  enc.finish();
-  return {blob: new Blob([enc.bytes()], {type: 'image/gif'}), frames: N};
-}
-
-// Minimal MP4 (ISO BMFF) writer for one H.264 track at a constant frame rate.
-const enc8 = new TextEncoder();
-const u32 = v => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, v); return b; };
-const u16 = v => new Uint8Array([v >> 8 & 255, v & 255]);
-const zeros = n => new Uint8Array(n);
-function box(type, ...parts){
-  const len = 8 + parts.reduce((s, p) => s + p.length, 0), b = new Uint8Array(len);
-  b.set(u32(len), 0); b.set(enc8.encode(type), 4);
-  let o = 8; for (const p of parts) { b.set(p, o); o += p.length; }
-  return b;
-}
-const full = (type, ver, flags, ...parts) => box(type, new Uint8Array([ver, flags >> 16 & 255, flags >> 8 & 255, flags & 255]), ...parts);
-function mp4(samples, avcC, w, h, fps){
-  const ts = fps * 100, delta = 100, n = samples.length, dur = n * delta;
-  const matrix = new Uint8Array(36), mv = new DataView(matrix.buffer);
-  mv.setUint32(0, 0x10000); mv.setUint32(16, 0x10000); mv.setUint32(32, 0x40000000);
-  const keys = samples.map((s, i) => s.key ? i + 1 : 0).filter(Boolean);
-  const ftyp = box('ftyp', enc8.encode('isom'), u32(512), enc8.encode('isomiso2avc1mp41'));
-  const moov = off => box('moov',
-    full('mvhd', 0, 0, u32(0), u32(0), u32(ts), u32(dur), u32(0x10000), u16(0x100), zeros(10), matrix, zeros(24), u32(2)),
-    box('trak',
-      full('tkhd', 0, 3, u32(0), u32(0), u32(1), u32(0), u32(dur), zeros(8), u16(0), u16(0), u16(0), u16(0), matrix, u32(w * 65536), u32(h * 65536)),
-      box('mdia',
-        full('mdhd', 0, 0, u32(0), u32(0), u32(ts), u32(dur), u16(0x55c4), u16(0)),
-        full('hdlr', 0, 0, u32(0), enc8.encode('vide'), zeros(12), enc8.encode('VideoHandler\0')),
-        box('minf',
-          full('vmhd', 0, 1, zeros(8)),
-          box('dinf', full('dref', 0, 0, u32(1), full('url ', 0, 1))),
-          box('stbl',
-            full('stsd', 0, 0, u32(1), box('avc1', zeros(6), u16(1), zeros(16), u16(w), u16(h), u32(0x480000), u32(0x480000), u32(0), u16(1), zeros(32), u16(0x18), u16(0xffff), box('avcC', avcC))),
-            full('stts', 0, 0, u32(1), u32(n), u32(delta)),
-            full('stss', 0, 0, u32(keys.length), ...keys.map(u32)),
-            full('stsc', 0, 0, u32(1), u32(1), u32(n), u32(1)),
-            full('stsz', 0, 0, u32(0), u32(n), ...samples.map(s => u32(s.data.length))),
-            full('stco', 0, 0, u32(1), u32(off)))))));
-  const size = samples.reduce((s, x) => s + x.data.length, 0);
-  const head = ftyp.length + moov(0).length + 8;
-  return new Blob([ftyp, moov(head), u32(size + 8), enc8.encode('mdat'), ...samples.map(s => s.data)], {type: 'video/mp4'});
-}
-
-async function encodeMp4(o, limit, tag){
-  const {w, h, fps} = o, times = frameTimes(fps), N = times.length, dur = N / fps;
-  let bitrate = Math.min(w * h * fps * 0.2, 25e6);
-  if (limit) bitrate = Math.min(bitrate, limit * 8 * 0.9 * o.bScale / dur);
-  let config = null;
-  for (const codec of ['avc1.640034', 'avc1.640028', 'avc1.4d0028', 'avc1.42002a', 'avc1.42001f']) {
-    const c = {codec, width: w, height: h, bitrate: Math.round(bitrate), framerate: fps, avc: {format: 'avc'}};
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { config = c; break; } } catch {}
-  }
-  if (!config) throw new Error('Bu tarayıcı bu boyutta MP4 oluşturamıyor. Genişliği küçült.');
-  const samples = []; let desc = null, fail = null;
-  const enc = new VideoEncoder({
-    output: (chunk, meta) => {
-      if (meta?.decoderConfig?.description) { const d = meta.decoderConfig.description; desc = ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice() : new Uint8Array(d).slice(); }
-      const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); samples.push({data: b, key: chunk.type === 'key'});
-    },
-    error: e => { fail = e; },
-  });
-  enc.configure(config);
-  const {cv, draw} = makeCanvas(w, h);
-  for (let i = 0; i < N; i++) {
-    if (cancelled || fail) break;
-    await draw(times[i]);
-    const f = new VideoFrame(cv, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)});
-    enc.encode(f, {keyFrame: i % (fps * 2) === 0}); f.close();
-    while (enc.encodeQueueSize > 6) await sleep(5);
-    progress((i + 1) / N, `${tag}Kare ${i + 1} / ${N}`);
-  }
-  if (cancelled) { enc.close(); throw new Error('cancel'); }
-  await enc.flush(); enc.close();
-  if (fail) throw fail;
-  if (!desc) throw new Error('MP4 oluşturulamadı.');
-  const blob = mp4(samples, desc, w, h, fps);
-  if (limit && blob.size > limit) throw {over: true, projected: blob.size};
-  return {blob, frames: N, bitrate: config.bitrate};
-}
-
-$('go').addEventListener('click', async () => {
-  if (busy) return;
-  busy = true; cancelled = false; $('go').disabled = true; $('prog').hidden = false; $('result').hidden = true;
-  $('progT').classList.remove('err');
-  const t0 = performance.now();
-  try {
-    progress(0, 'Hazırlanıyor…');
-    try { await vid.play(); } catch {} vid.pause();
-    const o = {...dims(), fps: +$('fps').value, colors: +$('colors').value, dmode: $('dmode').value, strength: +$('dither').value / 100,
-      local: $('local').checked, sq: +$('squeeze').value, repeat: +$('loop').value, bScale: 1};
-    const limit = +$('limit').value * 1048576, start = {w: o.w, fps: o.fps, sq: o.sq}, isGif = fmt === 'gif';
-    let res = null;
-    for (let attempt = 1; !res; attempt++) {
-      const tag = attempt > 1 ? `Sınıra sığdırılıyor (${o.w} px, ${o.fps} fps${isGif ? `, sıkıştırma %${o.sq}` : ''}) · ` : '';
-      try { res = isGif ? await encodeGif(o, limit, tag) : await encodeMp4(o, limit, tag); }
-      catch (e) {
-        if (!e.over) throw e;
-        const need = limit * 0.9 / e.projected;
-        if (attempt >= 10) throw new Error('Seçilen boyuta sığmadı. Aralığı kısalt ya da sınırı büyüt.');
-        if (!isGif) { o.bScale *= Math.min(0.9, need); continue; }
-        if (o.sq < 40 && need > 0.45) o.sq = Math.min(40, o.sq + 15);
-        else if (o.w > 320) { ({w: o.w, h: o.h} = dims(Math.max(240, Math.floor(o.w * Math.sqrt(Math.max(need, 0.3)))))); }
-        else if (o.fps > 10) o.fps = Math.max(10, Math.floor(o.fps * Math.max(need, 0.6)));
-        else throw new Error('Seçilen boyuta sığmadı. Aralığı kısalt ya da sınırı büyüt.');
-      }
-    }
-    outBlob = res.blob;
-    const url = URL.createObjectURL(outBlob), img = $('out'), ov = $('outV');
-    if (img.src) URL.revokeObjectURL(img.src); if (ov.src) URL.revokeObjectURL(ov.src);
-    img.removeAttribute('src'); ov.removeAttribute('src');
-    if (isGif) { img.src = url; } else { ov.src = url; ov.play().catch(() => {}); }
-    img.hidden = !isGif; ov.hidden = isGif;
-    const secs = (performance.now() - t0) / 1000;
-    $('stats').innerHTML = [[fmtB(outBlob.size),'boyut'],[`${o.w}×${o.h}`,'çözünürlük'],[`${res.frames} · ${o.fps} fps`,'kare'],[fmtS(secs),'çevirme süresi']]
-      .map(([v,l]) => `<span><b>${v}</b>${l}</span>`).join('');
-    const changed = o.w !== start.w || o.fps !== start.fps || o.sq !== start.sq;
-    $('note').textContent = isGif && changed
-      ? `${$('limit').selectedOptions[0].text} sınırına sığsın diye ${start.w} px / ${start.fps} fps / sıkıştırma %${start.sq} yerine ${o.w} px / ${o.fps} fps / %${o.sq} kullanıldı.`
-      : !isGif ? `Video bit hızı: ${(res.bitrate / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1})} Mbps.` : '';
-    $('save').textContent = isGif ? "GIF'i indir" : "MP4'ü indir"; $('save').hidden = false; $('hint').classList.remove('big');
-    $('hint').textContent = isGif ? 'Telefonda GIF\'e basılı tutup "Fotoğraflar\'a Ekle" de diyebilirsin.' : 'Telefonda indirdikten sonra Dosyalar\'dan paylaş → "Videoyu Kaydet" ile Fotoğraflar\'a alabilirsin.';
-    $('result').hidden = false; $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
-  } catch (e) {
-    if (e.message !== 'cancel') { $('progT').textContent = 'Hata: ' + (e.message || e); $('progT').classList.add('err'); busy = false; refresh(); return; }
-  }
-  busy = false; $('prog').hidden = true; refresh();
-});
-$('cancel').addEventListener('click', () => { cancelled = true; });
-
-let downloads = null;
-if (window.claude?.use) window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
-$('save').addEventListener('click', async () => {
-  if (!outBlob) return;
-  const ext = outBlob.type === 'image/gif' ? 'gif' : 'mp4';
-  const name = ext + '-' + new Date().toLocaleString('sv').replace(/[: ]/g, '-').slice(0, 16) + '.' + ext;
-  const manual = () => { $('save').hidden = true; $('hint').classList.add('big'); $('hint').textContent = ext === 'gif' ? 'Telefonda: GIF\'e basılı tut, "Fotoğraflar\'a Ekle" de. Bilgisayarda: sağ tıkla, "Resmi farklı kaydet" de.' : 'Videoya sağ tıklayıp "Videoyu farklı kaydet" de.'; };
-  if (downloads) {
-    try { await downloads.save({filename: name, data: outBlob}); }
-    catch (e) { if (e.code !== 'declined') manual(); }
-    return;
-  }
-  if (window.claude?.use) { manual(); return; } // claude.ai frame without the download right: links are blocked there
-  const a = document.createElement('a'); a.href = URL.createObjectURL(outBlob); a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-});
-
-applyPreset(1);
-}
-</script>
+  </main>
 </body>
 </html>
